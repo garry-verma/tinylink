@@ -5,7 +5,7 @@ import Dashboard from './pages/Dashboard';
 import Stats from './pages/Stats';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import Redirect from './pages/Redirect';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -17,7 +17,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/code/:code" element={<Stats />} />
-            <Route path="/:code" element={<Redirect />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

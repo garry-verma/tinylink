@@ -34,10 +34,12 @@ app.get("/:code", async (req, res) => {
   try {
     const { code } = req.params;
 
+    // Validate short code format: [A-Za-z0-9]{6,8}
     if (!/^[A-Za-z0-9]{6,8}$/.test(code)) {
-      return res.status(404).json({ error: "Link not found" });
+      return res.status(404).send("Page Not Found");
     }
 
+    // Atomically find + update
     const link = await Link.findOneAndUpdate(
       { code },
       {
@@ -47,13 +49,19 @@ app.get("/:code", async (req, res) => {
       { new: true }
     );
 
-    if (!link) return res.status(404).json({ error: "Link not found" });
+    // If no link found → 404
+    if (!link) {
+      return res.status(404).send("Page Not Found");
+    }
 
+    // Redirect with 302
     return res.redirect(302, link.target);
+
   } catch (err) {
     console.error("Redirect error:", err);
-    res.status(500).json({ error: "Server error" });
+    return res.status(500).send("Server error");
   }
 });
+
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
